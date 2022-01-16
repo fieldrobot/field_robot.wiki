@@ -18,7 +18,7 @@ For proper simulation, we realized that a GPU is necessary for a fluent workflow
 - a powerful local workstaton with sufficient CPU, RAM, and a decent Nvidia GPU
 - a Cloud Desktop with sufficient CPU, RAM, and a decent Nvidia GPU
 
-You find instructions on how to set up a Cloud Desktop in Google's Cloud Platform [here](https://www.google.com).
+You find instructions on how to set up a Cloud Desktop in Google's Cloud Platform [here](https://github.com/fieldrobot/field_robot/wiki/Remote-Development-Server).
 
 # real-world
 
