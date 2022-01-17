@@ -8,7 +8,17 @@ Bitte immer berücksichtigen, dass die Dienste der Google Cloud Platform Geld ko
 
 Gehe zur [Websites von Google Cloud](http://console.cloud.google.com) und logge dich mit deinem Google Konto ein.
 
-![Webiset von Google Cloud](https://github.com/fieldrobot/field_robot/wiki/google_cloud.png)
+![Website von Google Cloud](https://github.com/fieldrobot/field_robot/wiki/google_cloud.png)
+
+Nun wirst du aufgefordert werden, mehrere Setup-Schritte durchzuführen. Wenn du sämtiche Schritte erledigt hast gehe auf [Google Cloud Console](). Ggf. wirst du nach dem Setup auch automatisch dorthin umgeleitet.
+
+![Google Cloud Console](https://github.com/fieldrobot/field_robot/wiki/google_cloud_console)  
+
+Nach dem ersten Einrichten nutzt du automatisch das [Google Cloud Free Program](https://cloud.google.com/free/docs/gcp-free-tier). Dieses ermöglicht dir das Testen der Umgebung, ohne dass dir Kosten entstehen.
+
+Allerdings können mit dem Free Program keine GPUs genutzt werden. Dementsprechend muss ein Upgrade auf ein kostenpflichtiges Cloud-Rechnungskonto durchgeführt werden. Das kostenlose Guthaben kann trotzdem weiterhin genutzt werden. (Zumindest beim Verfassen dieser Dokumentation.)
+
+Eine Anleitung zum Upgrade findest du [hier](https://cloud.google.com/free/docs/gcp-free-tier#how-to-upgrade).
 
 # den Server erstellen
 
