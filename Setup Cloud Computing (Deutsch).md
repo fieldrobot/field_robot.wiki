@@ -1,19 +1,24 @@
-Welcome to the Remote Development Server setup guide.
+Willkommen bem Setup des Cloud Computings!
 
-This guide will walk you through the setup of a Remote Development Server on Google's Cloud Platform.
-Keep in mind that you will be charged for Google's Cloud services.
+Dies ist eine Anleitung zum Einrichten einer nutzbaren Arbeitsumgebung in der Cloud. Die folgende Anleitung bezieht sich auf Google's Cloud Platform. Analoge Setups dürften jedoch auch bei anderen Anbeitern möglich sein.
 
-# Creating the server
+Bitte immer berücksichtigen, dass die Dienste der Google Cloud Platform Geld kosten.
+
+# Google Cloud Setup
+
+# den Server erstellen
 
 Go to the [Google Cloud Console](http://console.cloud.google.com) and login.
 You should see a screen similar to the following.
 
-# Server setup
+# den Server einrichten
 
-# Client setup
+# den Client einrichten
 
-# Use guid
+# korrekte Nutzung der Arbeitsumgebung
 
-# Tips
+# Tips & Hinweise
 
-- Shutdown the remote development server when not used. Otherwise, it can get very expensive.
+- Fahre die Cloud Virtual MAchine immer herunter, wenn du sie nicht nutzt. Ansonsten kann es ziemlich teuer werden.
+- Manchmal wird beim Versuch, die VM zu starten, die Fehlermeldung angezeigt, dass nicht ausreichende Ressourcen zur verfügung stünden. Dies ist eine Notwendigkeit beim Cloud Computing. Es gibt zwei Möglichekeiten: Entweder einen anderen Standort/ein anderes Rechenzentrum einrichten oder warten. Wir empfehlen zu warten, da auch andere Rechenzentren Ressourcenmangel haben.
+    Es ist jedoch zu berücksichtigen, dass unterschiedilche Regionen einen unterschiedlichen Ressourcenmangel haben. Am zuverlässigsten sind allgemein die Server in Nordamerika (meist in den USA).
