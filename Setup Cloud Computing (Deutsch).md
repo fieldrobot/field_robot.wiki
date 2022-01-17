@@ -6,10 +6,11 @@ Bitte immer berücksichtigen, dass die Dienste der Google Cloud Platform Geld ko
 
 # Google Cloud Setup
 
-# den Server erstellen
+Gehe zur [Websites von Google Cloud](http://console.cloud.google.com) und logge dich mit deinem Google Konto ein.
 
-Go to the [Google Cloud Console](http://console.cloud.google.com) and login.
-You should see a screen similar to the following.
+![Webiset von Google Cloud](https://github.com/fieldrobot/field_robot/wiki/google_cloud.png)
+
+# den Server erstellen
 
 # den Server einrichten
 
@@ -23,3 +24,4 @@ You should see a screen similar to the following.
 - Manchmal wird beim Versuch, die VM zu starten, die Fehlermeldung angezeigt, dass nicht ausreichende Ressourcen zur verfügung stünden. Dies ist eine Notwendigkeit beim Cloud Computing. Es gibt zwei Möglichekeiten: Entweder einen anderen Standort/ein anderes Rechenzentrum einrichten oder warten. Wir empfehlen zu warten, da auch andere Rechenzentren Ressourcenmangel haben.
     
     Es ist jedoch zu berücksichtigen, dass unterschiedilche Regionen einen unterschiedlichen Ressourcenmangel haben. Am zuverlässigsten sind allgemein die Server in Nordamerika (meist in den USA).
+- Wenn man mit mehreren Personen zusammen arbeitet empfiehlt es sich, auch eine Cloud VM zu teilen. Dazu kann das Google Cloud Platform Projekt mit den anderen Teammitgliedern geteilt werden. Es darf nicht vergessen werden, die notwendigen Berechtigungen zu aktivieren.
