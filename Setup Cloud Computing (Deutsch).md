@@ -54,15 +54,54 @@ Hier können allgemeine Einstellungen an der VM vorgenommen werden. Name etc. si
 Damit die GPU zur Verfügung steht, sind folgende Einstellungen notwendig.
 ![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_machine_configuration.png)
 
-Auch muss noch das Betriebssystem ausgewählt und der Festplattenspeicher erhöht werden
+Auch muss noch das Betriebssystem ausgewählt und der Festplattenspeicher erhöht werden.
 ![Google Cloud VM Boot Disk](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_boot_disk.png)
 ![Google Cloud VM Boot Disk Details](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_boot_disk_details.png)
 
+Alle weiteren Einstellungen können unverändert bleiben.
+
+Die VM kann jetzt über den Button unten auf der Seite erstellt werden.
+
 # den Server einrichten
+
+Für das Einrichten des Servers wird nichts außer dem Webbrowser benötigt, da der SSH Zugriff über den Webbrowser erfolgen kann.
+
+Zunächst muss man über das Bürger-Menü in den Bereich der VM Instanzen.
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_instances.png)
+
+Wählt man eine VM an, kann die VM über die drei Punkt gestartet werden. Nach dem Erstellen startet sie automatisch. Fährt man die VM später herunter, muss dies natürlich manuell gemacht werden.
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_instance_options.png)
+
+Ist die VM gestartet, kann über folgenden Button eine SSH-Verbindung im Webbrowser aufgebaut werden. Dabei ist darauf zu achten, dass der Browser das Pop-Up nicht blockiert.
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_start_ssh.png)
+
+Ein SSH Browserfenster sieht ungefährt so aus.
+> Hier fehlt ein Bild!
+
+## Vorhaben
+
+1. Installation der Grafiktreiber
+2. Installation der GUI
+3. Installation von VirtualGL
+4. Installation von TurboVNC
+
+## Setup
+
+### Installation der Grafiktreiber
+
+### Installation der GUI
+
+### Installation von VirtualGL
+
+### Installation von TurboVNC
 
 # den Client einrichten
 
+Wird noch ergänzt.
+
 # korrekte Nutzung der Arbeitsumgebung
+
+Wird noch ergänzt.
 
 # Tips & Hinweise
 
