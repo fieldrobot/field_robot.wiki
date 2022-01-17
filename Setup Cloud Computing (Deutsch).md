@@ -20,7 +20,29 @@ Allerdings können mit dem Free Program keine GPUs genutzt werden. Dementspreche
 
 Eine Anleitung zum Upgrade findest du [hier](https://cloud.google.com/free/docs/gcp-free-tier#how-to-upgrade).
 
+# Google Cloud konfigurieren
+
+GPUs sind eine begrenzt Ressource. Für jeden Nutzer gibt es entsprechend ein begrenztes [Kontingent](https://cloud.google.com/compute/quotas). Dieses muss zunächst erhöht werden. Für die Nutzung eines Servers auf 1.
+
+Über das Burger-Menü auf der Linken seite können die Kontingente eingestellt werden: IAM & Admin > Quotas. (Die deutsche Benennung variiert wahrscheinlich etwas.)
+
+![Google Cloud Quota](https://github.com/fieldrobot/field_robot/wiki/google_cloud_quota.png)
+
+Beim Filter der verschiedenen Kontingente kann nun "GPU" eingegeben werden.
+Zum einen muss das Kontingent für alle Regionen auf mindestens 1 erhöht werden. Zum anderen muss das Kontingent für die Region des später ausgewählten Rechenzentrums auf mindestens 1 erhöht werden.
+Für die Standard-Rechenzentren ist jedoch standardmäßig ein ausreichend hohes Kontingent eingestellt.
+
+Da wir eine Tesla K80 GPU verwendet werden, bitte sicherstellen, dass folgende Kontingente auf mindestens 1 stehen:
+![Google Cloud Quota All Regions](https://github.com/fieldrobot/field_robot/wiki/google_cloud_qouta_all_regions.png)
+![Google Cloud Quota US Central 1](https://github.com/fieldrobot/field_robot/wiki/google_cloud_qouta_us_central1.png)
+
+Für das erhöhen der Kontingente bitte [diesen Guide](https://cloud.google.com/docs/quota#requesting_higher_quota) berücksichtigen.
+
 # den Server erstellen
+
+Nun kann der eigentliche Server erstellt werden.
+
+[](https://cloud.google.com/compute/docs/gpus/create-vm-with-gpus#create_vms_with_attached_gpus)
 
 # den Server einrichten
 
