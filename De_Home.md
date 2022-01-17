@@ -1,14 +1,19 @@
 Willkommen in der Field Robot Dokumentation!
 
 Hier findest du alle Informationen zur Nutzung & Funktionsweise der Robotersoftware.
-
 Später werden auch Hinweise zur Hardware ergänzt.
 
 # das Projekt
 
-Der Projekt teilt sich hauptsächlich in Software und Hardware auf.
+Der Projekt teilt sich in Software und Hardware auf.
 Mit der Hardware soll eine Plattform für die Anwendung geschaffen werden.
 Die Software implementiert hauptsächlich die Navigation auf Computer-Vision grundlage.
+
+# Anwendungszenarien
+
+Diese Softwarepaket kann grundsätzlich in zwei Szenarien angewendet werden:
+- die Simulation
+- Anwendung auf einem realen Roboter
 
 # das Repository
 
@@ -38,12 +43,6 @@ Wird noch ergänzt.
 ## arduino_ws
 
 Wird noch ergänzt.
-
-# Anwendungszenarien
-
-Diese Softwarepaket kann grundsätzlich in zwei Szenarien angewendet werden:
-- die Simulation
-- Anwendung auf einem realen Roboter
 
 # Funktionsweise der Software
 
