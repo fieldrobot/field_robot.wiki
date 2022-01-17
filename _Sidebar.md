@@ -1,1 +1,1 @@
-This is the custom Sidebar.
+To be completed.
