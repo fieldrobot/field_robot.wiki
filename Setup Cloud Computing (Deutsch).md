@@ -40,9 +40,23 @@ Für das erhöhen der Kontingente bitte [diesen Guide](https://cloud.google.com/
 
 # den Server erstellen
 
-Nun kann der eigentliche Server erstellt werden.
+Nun kann der eigentliche Server erstellt werden. Dazu kann [diese Anleitung](https://cloud.google.com/compute/docs/gpus/create-vm-with-gpus#create_vms_with_attached_gpus) als Leitfaden genutzt werden. Allerdings können nicht alle Schritte aus dieser Anleitung durchgeführt werden. Konkret das Installieren der GPU Treiber hat mit einer alternativen Methode besser funktioniert.
 
-[](https://cloud.google.com/compute/docs/gpus/create-vm-with-gpus#create_vms_with_attached_gpus)
+Zunächst muss man über das Bürger-Menü in den Bereich der VM Instanzen.
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_instances.png)
+
+Nun ist die Virtuelle Maschine zu erstellen.
+![Google Cloud create VM Instance](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_VM_instance.png)
+
+Hier können allgemeine Einstellungen an der VM vorgenommen werden. Name etc. sind natürlich frei wählbar.
+![Google Cloud general VM Configuration](https://github.com/fieldrobot/field_robot/wiki/google_cloud_general_vm_configuration.png)
+
+Damit die GPU zur Verfügung steht, sind folgende Einstellungen notwendig.
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_machine_configuration.png)
+
+Auch muss noch das Betriebssystem ausgewählt und der Festplattenspeicher erhöht werden
+![Google Cloud VM Boot Disk](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_boot_disk.png)
+![Google Cloud VM Boot Disk Details](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_boot_disk_details.png)
 
 # den Server einrichten
 
