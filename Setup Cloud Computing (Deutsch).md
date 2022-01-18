@@ -78,30 +78,140 @@ Ist die VM gestartet, kann über folgenden Button eine SSH-Verbindung im Webbrow
 Ein SSH Browserfenster sieht ungefährt so aus.
 > Hier fehlt ein Bild!
 
+Vor allen weiteren Schritten sollten notwendige Softwareupdates durchgeführt werden.
+```
+sudo apt update
+sudo apt upgrade
+```
+
 ## Vorhaben
 
 1. Installation der Grafiktreiber
 2. Installation der GUI
 3. Installation von VirtualGL
 4. Installation von TurboVNC
+5. Firewall der Google Cloud konfigurieren
 
 ## Setup
 
 ### Installation der Grafiktreiber
 
+Zunächst ist mit dem Befehl `sudo apt install ubuntu-drivers-common` ein Toll für die Identifizierung des Grafiktreibers zu installieren.
+
+Mit `ubuntu-drivers devices` kann nun der Treiber identifiziert werden, welcher als `recommended`markiert ist.
+> Hier fehlt ein Bild!
+
+In obigem Beispiel wäre der Treiber nun mit dem Befehl `sudo apt install nvidia-driver-470` zu installieren.
+
+Ist dies geschehen, sollte der Server mit `sudo reboot` neu gestartet werden.
+
+Nach dem Neustart kann mit dem Befehl `nvidia-smi` die Installation geprüft werden. Es sollte eine Ausgabe mit Informationen zur GPU angezeigt werden. Unter Umständen auch ein Xorg Server oder Gnome als Prozess angezeigt.
+
 ### Installation der GUI
+
+Damit man mit der Remote Desktop Verbindung eine Desktopoberfläche nutzen kann, muss diese zunächst installiert werden. Bei Ubuntu Server Installationen, wie hier in der Cloud, ist diese standardmäßig nicht installiert.
+
+Dies kann mit `sudo apt install ubuntu-desktop` erledigt werden. Diese Installation kann selbst auf dem leistungsstarken Server etwas dauern.
+
+Nach erfolgreichem Abschluss der Installation ist der Server mit `sudo reboot` neu zu starten.
 
 ### Installation von VirtualGL
 
+VirtualGL ermöglicht die Nutzung der GPU für 3D-Grafikanwendungen über eine Remote Desktop Verbindung. Dieser extra Schritt ist notwendig, da sonst sämtliche 3D-Rechenschritte beim Client und nicht auf dem Server durchgeführt werden. Die Auslagerung von 3D-Rechnungen zum Client ist bei praktisch allen Remote Desktop Protokollen der Fall, weswegen diese spezielle Lösung zu wählen ist.
+
+VirtualGL kann bei Sourceforge über [diesen Link](https://sourceforge.net/projects/virtualgl/files/) gefunden werden. Wähle die neuste Verion (natürlich keine Beta etc.). In dem Ordner finden sich die Installationsdateien für verschiedene Platformen. Suche die passende für den Server. Meistens heißt sie ungefähr `virtualgl_3.0_amd64.deb` (Version 3.0).
+> Bild!
+
+Auf der Download-Seite klicke auf `Problems Downloading?`.
+> Bild!
+
+Kopiere nun den `direct link`.
+> Bild!
+
+In dem SSH-Terimnal des Servers können wir mit `wget` nun die Installationsdatei herunterladen. Dazu `wget` gefolgt von einem Leerzeichen und einer gekürzten Version des Links ins Terminal eingeben.
+
+Der Link ist so zu kürzen, dass sämtliches nach und inklusive dem Fragezeichen entfernt wird. Aus
+```
+wget https://downloads.sourceforge.net/project/virtualgl/3.0/virtualgl_3.0_arm64.deb?ts=gAAAAABh5vQ1neXP7PiiarMaNotNf7U3_J9bfw_GcTppIDhQLQxirEZ4DZyWiYEUIUSSJOH8uQZ8BQ_TCXMboR-X3RgeHy_USg%3D%3D&r=https%3A%2F%2Fsourceforge.net%2Fprojects%2Fvirtualgl%2Ffiles%2F3.0%2Fvirtualgl_3.0_arm64.deb%2Fdownload
+```
+wird
+```
+wget https://downloads.sourceforge.net/project/virtualgl/3.0/virtualgl_3.0_arm64.deb
+```
+
+Ist der Download erfolgreich kann nun mit `ls` geprüft werden, dass die Datei wirklich heruntergeladen wurde.
+
+Ist dies der Fall, kann sie nun installiert werden. Dazu wird `sudo dpkg -i` gefolgt von einem Leerzeichen und dem Dateinamen eingegeben.
+
+Beispielsweise also `sudo dpkt -i virtualgl_3.0_arm64.deb`.
+
+Nun sollte der Server mit `sudo reboot` neu gestartet werden.
+
+Im Anschlus ist mir `sudo service gdm stop` der Displaymanager fürs das Setup zu beenden.
+
+Mit `sudo /opt/VirtualGL/bin/vglserver_config` muss VirtualGL konfiguriert werden. Dazu ist zunächst Option 1 zu wählen. Alle anderen Abfragen können (und müssen teilweise) mit `n` abgelehnt werden.
+
+Jetzt kann der Displaymanager mit `sudo service gdm start` wieder gestartet werden.
+
+Nun kann die Installation mit folgenden beiden Befehlen getestet werden. Beide sollten fehlerfrei eine längliche Ausgabe anzeigen.
+```
+xdpyinfo -display :0
+/opt/VirtualGL/bin/glxinfo -display :0
+```
+
+Erneut ist der Server mit `sudo reboot` neu zu starten.
+
 ### Installation von TurboVNC
+
+Analog zur Installation von VirtualGL wird nun TurboVNC installiert. Dazu werden sämtliche Schritte bis Inklusive des ersten Neustarts durchgeführt. Der Sourceforge Download Link für TurboVNC findet sich [hier](https://sourceforge.net/projects/turbovnc/files/).
+
+### Firewall der Google Cloud konfigurieren
+
+Wird noch ergänzt.
 
 # den Client einrichten
 
-Wird noch ergänzt.
+Um den Server nutzen zu können, muss nun auch TurboVNC auf dem Client installiert werden. Das Vorgehen dazu variiert je nach Platform (Ubuntu, macOS, Windows, ...). In jedem Fall ist erneut [dieser Downloadlink](https://sourceforge.net/projects/turbovnc/files/) zu nutzen. Für Ubuntu kann die Anleitung oben verwendet werden.
 
-# korrekte Nutzung der Arbeitsumgebung
+VirtualGL ist nicht auf dem Client zu installieren.
 
-Wird noch ergänzt.
+# Start der Arbeitsumgebung
+
+Die folgenden Schritte sind nach jedem Neustart des Servers durchzuführen. Sie dauern mit Übung nur ca. eine Minute.
+
+Nach dem Start des Cloud Computing Desktops ist zunächst sicher zu stellen, dass der Displaymanager aktivier ist. Dazu einfach `sudo service gdm start` per SSH ausführen. 
+
+Nun kann mit `/opt/TurboVNC/bin/vncserver` ein VNC-Server gestartet werden. Beim ersten Start wird man aufgefordert ein Passwort einzugeben. Dieses kann man belibig wählen. Es ist bei jedem Verbindungsaufbau zum Server mit VNC notwendig.
+
+Bei der Ausgabe dieses Befehles, muss man sich die Displaynummer merken. In der Zeile
+```
+Desktop 'TurboVNC: simulation-server:1 (root)' started on display simulation-server:1
+```
+ist die Displaynummer 1.
+
+Natürlich sollte man ebenso das Passwort des eigenen Benutzers kennen. Falls dieses nicht bekannt ist, kann es mit `passwd` gesetzt werden.
+
+Nun kann auf dem Client der VNC-Viewer gestartet werden. Unter Ubuntu mit `/opt/TurboVNC/bin/vncviewer`, auf anderen Platformen über die normale Programmauswahl.
+
+In dem sich öffnenden Dialog ist nun die öffentliche IP des Servers gefolgt von einem Doppelpunkt un der Displaynummer einzugeben. Diese findet sich in der [VM Übersicht der Google Cloud Platform Console](https://console.cloud.google.com/compute/instances).
+
+Beispielsweise also `123.123.123.123:1`.
+
+Im Anschluss muss das zuvor gesetzte VNC-Passwort eingegeben werden.
+
+Nun öffnet sich ein Fenster mit der erfolgreich aufgebauten VNC-Verbindung.
+
+# Nutzung der Arbeitsumgebung
+
+Die Arbeitsumgebung kann nun wie ein normaler Computer genutzt werden. Befindet sich TurboVNC im Vollbildmodus ist bis auf eine geringe Reaktionsverzögerung kein Unterschied zu einem lokalen Computer feststellbar.
+
+Allerdings gibt es bei der Nutzung eine Besonderheit. Immer wenn eine Grafikanwendung (in diesem Fall Gazebo) gestartet wird, muss vor den eigentlichen Terminalbefehl `vglrun` geschrieben werden. Dadurch wird VirtualGL gezeigt, dass die Grafikanwendung nicht beim Client gerechnet werden soll.
+
+Aus `gazebo` wird z. B. `vglrun gazebo`. Und aus `ros2 launch field_robot simulation.launch.py` wird `vglrun ros2 launch field_robot simulation.launch.py`.
+> Bild!
+
+Ist eine Grafikanwendung mit `vglrun` gestartet kann die Nutzung der GPU mit `nvidia-smi` überprüft werden. In diesem Fall sollte Gazebo als ein Prozess auf der GPU gelistet sein.
+> Bild!
 
 # Tips & Hinweise
 
