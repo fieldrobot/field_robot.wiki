@@ -76,7 +76,7 @@ Ist die VM gestartet, kann über folgenden Button eine SSH-Verbindung im Webbrow
 ![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_start_ssh.png)
 
 Ein SSH Browserfenster sieht ungefährt so aus.
-> Hier fehlt ein Bild!
+![Google Cloud SSH](https://github.com/fieldrobot/field_robot/wiki/google_cloud_ssh.png)
 
 Vor allen weiteren Schritten sollten notwendige Softwareupdates durchgeführt werden.
 ```
@@ -99,13 +99,14 @@ sudo apt upgrade
 Zunächst ist mit dem Befehl `sudo apt install ubuntu-drivers-common` ein Toll für die Identifizierung des Grafiktreibers zu installieren.
 
 Mit `ubuntu-drivers devices` kann nun der Treiber identifiziert werden, welcher als `recommended`markiert ist.
-> Hier fehlt ein Bild!
+![Google Cloud Ubuntu Drivers](https://github.com/fieldrobot/field_robot/wiki/google_cloud_ubuntu_drivers.png)
 
 In obigem Beispiel wäre der Treiber nun mit dem Befehl `sudo apt install nvidia-driver-470` zu installieren.
 
 Ist dies geschehen, sollte der Server mit `sudo reboot` neu gestartet werden.
 
 Nach dem Neustart kann mit dem Befehl `nvidia-smi` die Installation geprüft werden. Es sollte eine Ausgabe mit Informationen zur GPU angezeigt werden. Unter Umständen auch ein Xorg Server oder Gnome als Prozess angezeigt.
+![Google Cloud Nvidia Smi](https://github.com/fieldrobot/field_robot/wiki/google_cloud_nvidia_smi.png)
 
 ### Installation der GUI
 
@@ -120,13 +121,13 @@ Nach erfolgreichem Abschluss der Installation ist der Server mit `sudo reboot` n
 VirtualGL ermöglicht die Nutzung der GPU für 3D-Grafikanwendungen über eine Remote Desktop Verbindung. Dieser extra Schritt ist notwendig, da sonst sämtliche 3D-Rechenschritte beim Client und nicht auf dem Server durchgeführt werden. Die Auslagerung von 3D-Rechnungen zum Client ist bei praktisch allen Remote Desktop Protokollen der Fall, weswegen diese spezielle Lösung zu wählen ist.
 
 VirtualGL kann bei Sourceforge über [diesen Link](https://sourceforge.net/projects/virtualgl/files/) gefunden werden. Wähle die neuste Verion (natürlich keine Beta etc.). In dem Ordner finden sich die Installationsdateien für verschiedene Platformen. Suche die passende für den Server. Meistens heißt sie ungefähr `virtualgl_3.0_amd64.deb` (Version 3.0).
-> Bild!
+![Google Cloud VGL Download Area](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vgl_download_area.png)
 
 Auf der Download-Seite klicke auf `Problems Downloading?`.
-> Bild!
+![Google Cloud VGL Problems Downloading](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vgl_problems_downloading.png)
 
 Kopiere nun den `direct link`.
-> Bild!
+![Google Cloud Direct Download Link](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vgl_direct_link.png)
 
 In dem SSH-Terimnal des Servers können wir mit `wget` nun die Installationsdatei herunterladen. Dazu `wget` gefolgt von einem Leerzeichen und einer gekürzten Version des Links ins Terminal eingeben.
 
@@ -193,25 +194,33 @@ Natürlich sollte man ebenso das Passwort des eigenen Benutzers kennen. Falls di
 
 Nun kann auf dem Client der VNC-Viewer gestartet werden. Unter Ubuntu mit `/opt/TurboVNC/bin/vncviewer`, auf anderen Platformen über die normale Programmauswahl.
 
-In dem sich öffnenden Dialog ist nun die öffentliche IP des Servers gefolgt von einem Doppelpunkt un der Displaynummer einzugeben. Diese findet sich in der [VM Übersicht der Google Cloud Platform Console](https://console.cloud.google.com/compute/instances).
+In der [VM Übersicht der Google Cloud Platform Console](https://console.cloud.google.com/compute/instances) findet sich die öffetnliche IP der Virtuellen Maschine.
+![Google Cloud VM Public IP](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_public_ip.png)
 
-Beispielsweise also `123.123.123.123:1`.
+Diese muss nun in dem sich öffnenden Dialog gefolgt von einem Doppelpunkt und der Displaynummer eingegeben werden.
+![TurboVNC Client IP Prompt](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_ip_prompt.png)
+Beispielsweise so:
+![TurboVNC Client IP Prompt Filled](thttps://github.com/fieldrobot/field_robot/wiki/urbo_vnc_client_ip_prompt_filled.png)
 
-Im Anschluss muss das zuvor gesetzte VNC-Passwort eingegeben werden.
+Im Anschluss muss das zuvor gesetzte VNC-Passwort eingegeben werden:
+![TurboVNC Client Password Prompt](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_password_prompt.png)
+Beispeilsweise so:
+![TurboVNC Client Password Prompt Filled](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_password_prompt_filled.png)
 
 Nun öffnet sich ein Fenster mit der erfolgreich aufgebauten VNC-Verbindung.
+![TurvboVNC Client Session](ttps://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_session.png)
 
 # Nutzung der Arbeitsumgebung
 
 Die Arbeitsumgebung kann nun wie ein normaler Computer genutzt werden. Befindet sich TurboVNC im Vollbildmodus ist bis auf eine geringe Reaktionsverzögerung kein Unterschied zu einem lokalen Computer feststellbar.
 
 Allerdings gibt es bei der Nutzung eine Besonderheit. Immer wenn eine Grafikanwendung (in diesem Fall Gazebo) gestartet wird, muss vor den eigentlichen Terminalbefehl `vglrun` geschrieben werden. Dadurch wird VirtualGL gezeigt, dass die Grafikanwendung nicht beim Client gerechnet werden soll.
+![TurboVNC Client VGL Run](ttps://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_vgl_run.png)
 
 Aus `gazebo` wird z. B. `vglrun gazebo`. Und aus `ros2 launch field_robot simulation.launch.py` wird `vglrun ros2 launch field_robot simulation.launch.py`.
-> Bild!
 
 Ist eine Grafikanwendung mit `vglrun` gestartet kann die Nutzung der GPU mit `nvidia-smi` überprüft werden. In diesem Fall sollte Gazebo als ein Prozess auf der GPU gelistet sein.
-> Bild!
+![TurboVNC Client VGL Ru  Nvidia SMI]([t](ttps://github.com/fieldrobot/field_robot/wiki/)urbo_vnc_client_vgl_run_nvidia_smi.png)
 
 # Tips & Hinweise
 
