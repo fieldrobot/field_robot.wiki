@@ -208,19 +208,19 @@ Beispeilsweise so:
 ![TurboVNC Client Password Prompt Filled](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_password_prompt_filled.png)
 
 Nun öffnet sich ein Fenster mit der erfolgreich aufgebauten VNC-Verbindung.
-![TurvboVNC Client Session](ttps://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_session.png)
+![TurvboVNC Client Session](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_session.png)
 
 # Nutzung der Arbeitsumgebung
 
 Die Arbeitsumgebung kann nun wie ein normaler Computer genutzt werden. Befindet sich TurboVNC im Vollbildmodus ist bis auf eine geringe Reaktionsverzögerung kein Unterschied zu einem lokalen Computer feststellbar.
 
 Allerdings gibt es bei der Nutzung eine Besonderheit. Immer wenn eine Grafikanwendung (in diesem Fall Gazebo) gestartet wird, muss vor den eigentlichen Terminalbefehl `vglrun` geschrieben werden. Dadurch wird VirtualGL gezeigt, dass die Grafikanwendung nicht beim Client gerechnet werden soll.
-![TurboVNC Client VGL Run](ttps://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_vgl_run.png)
+![TurboVNC Client VGL Run](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_vgl_run.png)
 
 Aus `gazebo` wird z. B. `vglrun gazebo`. Und aus `ros2 launch field_robot simulation.launch.py` wird `vglrun ros2 launch field_robot simulation.launch.py`.
 
 Ist eine Grafikanwendung mit `vglrun` gestartet kann die Nutzung der GPU mit `nvidia-smi` überprüft werden. In diesem Fall sollte Gazebo als ein Prozess auf der GPU gelistet sein.
-![TurboVNC Client VGL Ru  Nvidia SMI]([t](ttps://github.com/fieldrobot/field_robot/wiki/)urbo_vnc_client_vgl_run_nvidia_smi.png)
+![TurboVNC Client VGL Ru  Nvidia SMI]([t](https://github.com/fieldrobot/field_robot/wiki/)urbo_vnc_client_vgl_run_nvidia_smi.png)
 
 # Tips & Hinweise
 
