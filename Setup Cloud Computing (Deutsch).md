@@ -200,7 +200,7 @@ In der [VM Übersicht der Google Cloud Platform Console](https://console.cloud.g
 Diese muss nun in dem sich öffnenden Dialog gefolgt von einem Doppelpunkt und der Displaynummer eingegeben werden.
 ![TurboVNC Client IP Prompt](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_ip_prompt.png)
 Beispielsweise so:
-![TurboVNC Client IP Prompt Filled](thttps://github.com/fieldrobot/field_robot/wiki/urbo_vnc_client_ip_prompt_filled.png)
+![TurboVNC Client IP Prompt Filled](thttps://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_ip_prompt_filled.png)
 
 Im Anschluss muss das zuvor gesetzte VNC-Passwort eingegeben werden:
 ![TurboVNC Client Password Prompt](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_password_prompt.png)
