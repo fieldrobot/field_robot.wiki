@@ -180,10 +180,21 @@ Diese ist beliebig zu benennen.
 ![Google Cloud Create Firewall Rule Name](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_firewall_rule_name.png)
 
 Zudem sind folgende Einstellungen notwendig:
-- Als Ziele/Targest sind bestimmte Tags einzugeben. Diesen werden wir auch auf die VM anwenden, damit die Firewall-Regel für diese gilt.
+- Als Ziele/Targest sind bestimmte Tags einzugeben. Diesen werden wir auch auf die VM anwenden, damit die Firewall-Regel für diese gilt. Es wird ein Tag mit einem belibigen Namen benötigt. Z. B. `turbovnc`, da Freigaben für diese Anwendung gespeichert werden. Dieser Tag wird später noch benötigt.
 - Es ist der Source-Filter zu definieren. Dieser beschreibt welche Rechner grundsätzlich einen Verbindungsaufbau starten können. Mit `0.0.0.0/0` wird dies für sämtliche Clients freigegeben.
 - Damit nicht unnötige Sicherheitsrisiken eingegangen werden, werden nur die benötigten Ports geöffnet. TurboVNC startet die Verbindung immer über den Port `5900 + Displaynummer`. Für die Displaynummer 3 würde sich folgender Port ergeben: `5903`. Damit nicht für jede VNC Verbindung eine Änderung vorgenommen werden muss, kann hier `5900-5905` eingegeben werden, wodurch direkt mehrere Ports freigegeben werden.
 ![Google Cloud Create Firewall Rule Settings](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_firewall_rule_settings.png)
+
+Nachdem nun die Firewall Regel erstellt wurde, muss diese auf die Virtuelle Maschine angewendet werden. Dazu in der VM Übersicht auf den VM Namen klicken.
+![Google Cloud VM Name](ttps://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_name.png)
+
+In der Detailübersicht oben auf Edit klicken.
+![Google Cloud VM Edit Button](ttps://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_edit_button.png)
+
+In dem Feld unter dem Titel "Network Tags" (auf Deutsch wahrscheinlich etwas anders) muss bei der Firewall Regel vergebene Tag anagegeben werden. Das genannte Beispiel war `turbovnc`.
+![Google Cloud VM Edit Network Tag](ttps://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_edit_network_tag.png)
+
+Nachdem die Änderungen unten auf der Seite gespeichert wurden, ist die Firewall fertig konfiguriert.
 
 # den Client einrichten
 
