@@ -186,13 +186,13 @@ Zudem sind folgende Einstellungen notwendig:
 ![Google Cloud Create Firewall Rule Settings](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_firewall_rule_settings.png)
 
 Nachdem nun die Firewall Regel erstellt wurde, muss diese auf die Virtuelle Maschine angewendet werden. Dazu in der VM Übersicht auf den VM Namen klicken.
-![Google Cloud VM Name](ttps://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_name.png)
+![Google Cloud VM Name](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_name.png)
 
 In der Detailübersicht oben auf Edit klicken.
-![Google Cloud VM Edit Button](ttps://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_edit_button.png)
+![Google Cloud VM Edit Button](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_edit_button.png)
 
 In dem Feld unter dem Titel "Network Tags" (auf Deutsch wahrscheinlich etwas anders) muss bei der Firewall Regel vergebene Tag anagegeben werden. Das genannte Beispiel war `turbovnc`.
-![Google Cloud VM Edit Network Tag](ttps://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_edit_network_tag.png)
+![Google Cloud VM Edit Network Tag](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_edit_network_tag.png)
 
 Nachdem die Änderungen unten auf der Seite gespeichert wurden, ist die Firewall fertig konfiguriert.
 
