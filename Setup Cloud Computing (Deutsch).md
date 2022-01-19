@@ -168,7 +168,22 @@ Analog zur Installation von VirtualGL wird nun TurboVNC installiert. Dazu werden
 
 ### Firewall der Google Cloud konfigurieren
 
-Wird noch ergänzt.
+Damit der Cloud Desktop von dem lokalen Client erreichbar ist, müssen die für VNC benötigten Ports in der Firewall freigegeben werden. Dazu sind die folgenden Schritte zu befolgen.
+
+Über das Bürger-Menü sind in der Google Cloud Console die Firewall-Einstellungen zu öffnen.
+![Google Cloud Firewall Menue](https://github.com/fieldrobot/field_robot/wiki/google_cloud_firewall_menue.png)
+
+Dort ist eine neue Firewall-Regel zu erstellen.
+![Google Cloud Create Firewall Rule](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_firewall_rule.png)
+
+Diese ist beliebig zu benennen.
+![Google Cloud Create Firewall Rule Name](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_firewall_rule_name.png)
+
+Zudem sind folgende Einstellungen notwendig:
+- Als Ziele/Targest sind bestimmte Tags einzugeben. Diesen werden wir auch auf die VM anwenden, damit die Firewall-Regel für diese gilt.
+- Es ist der Source-Filter zu definieren. Dieser beschreibt welche Rechner grundsätzlich einen Verbindungsaufbau starten können. Mit `0.0.0.0/0` wird dies für sämtliche Clients freigegeben.
+- Damit nicht unnötige Sicherheitsrisiken eingegangen werden, werden nur die benötigten Ports geöffnet. TurboVNC startet die Verbindung immer über den Port `5900 + Displaynummer`. Für die Displaynummer 3 würde sich folgender Port ergeben: `5903`. Damit nicht für jede VNC Verbindung eine Änderung vorgenommen werden muss, kann hier `5900-5905` eingegeben werden, wodurch direkt mehrere Ports freigegeben werden.
+![Google Cloud Create Firewall Rule Settings](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_firewall_rule_settings.png)
 
 # den Client einrichten
 
