@@ -220,7 +220,7 @@ Allerdings gibt es bei der Nutzung eine Besonderheit. Immer wenn eine Grafikanwe
 Aus `gazebo` wird z. B. `vglrun gazebo`. Und aus `ros2 launch field_robot simulation.launch.py` wird `vglrun ros2 launch field_robot simulation.launch.py`.
 
 Ist eine Grafikanwendung mit `vglrun` gestartet kann die Nutzung der GPU mit `nvidia-smi` überprüft werden. In diesem Fall sollte Gazebo als ein Prozess auf der GPU gelistet sein.
-![TurboVNC Client VGL Ru  Nvidia SMI]([t](https://github.com/fieldrobot/field_robot/wiki/)urbo_vnc_client_vgl_run_nvidia_smi.png)
+![TurboVNC Client VGL Run Nvidia SMI]([t](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_vgl_run_nvidia_smi.png)
 
 # Tips & Hinweise
 
