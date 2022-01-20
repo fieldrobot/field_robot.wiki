@@ -8,11 +8,11 @@ Bitte immer berücksichtigen, dass die Dienste der Google Cloud Platform Geld ko
 
 Gehe zur [Websites von Google Cloud](http://console.cloud.google.com) und logge dich mit deinem Google Konto ein.
 
-![Website von Google Cloud](https://github.com/fieldrobot/field_robot/wiki/google_cloud.png)
+![Website von Google Cloud](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud.png)
 
 Nun wirst du aufgefordert werden, mehrere Setup-Schritte durchzuführen. Wenn du sämtiche Schritte erledigt hast gehe auf [Google Cloud Console](). Ggf. wirst du nach dem Setup auch automatisch dorthin umgeleitet.
 
-![Google Cloud Console](https://github.com/fieldrobot/field_robot/wiki/google_cloud_console.png)  
+![Google Cloud Console](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_console.png)  
 
 Nach dem ersten Einrichten nutzt du automatisch das [Google Cloud Free Program](https://cloud.google.com/free/docs/gcp-free-tier). Dieses ermöglicht dir das Testen der Umgebung, ohne dass dir Kosten entstehen.
 
@@ -26,15 +26,15 @@ GPUs sind eine begrenzt Ressource. Für jeden Nutzer gibt es entsprechend ein be
 
 Über das Burger-Menü auf der Linken seite können die Kontingente eingestellt werden: IAM & Admin > Quotas. (Die deutsche Benennung variiert wahrscheinlich etwas.)
 
-![Google Cloud Quota](https://github.com/fieldrobot/field_robot/wiki/google_cloud_quota.png)
+![Google Cloud Quota](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_quota.png)
 
 Beim Filter der verschiedenen Kontingente kann nun "GPU" eingegeben werden.
 Zum einen muss das Kontingent für alle Regionen auf mindestens 1 erhöht werden. Zum anderen muss das Kontingent für die Region des später ausgewählten Rechenzentrums auf mindestens 1 erhöht werden.
 Für die Standard-Rechenzentren ist jedoch standardmäßig ein ausreichend hohes Kontingent eingestellt.
 
 Da wir eine Tesla K80 GPU verwendet werden, bitte sicherstellen, dass folgende Kontingente auf mindestens 1 stehen:
-![Google Cloud Quota All Regions](https://github.com/fieldrobot/field_robot/wiki/google_cloud_qouta_all_regions.png)
-![Google Cloud Quota US Central 1](https://github.com/fieldrobot/field_robot/wiki/google_cloud_qouta_us_central1.png)
+![Google Cloud Quota All Regions](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_qouta_all_regions.png)
+![Google Cloud Quota US Central 1](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_qouta_us_central1.png)
 
 Für das erhöhen der Kontingente bitte [diesen Guide](https://cloud.google.com/docs/quota#requesting_higher_quota) berücksichtigen.
 
@@ -43,20 +43,20 @@ Für das erhöhen der Kontingente bitte [diesen Guide](https://cloud.google.com/
 Nun kann der eigentliche Server erstellt werden. Dazu kann [diese Anleitung](https://cloud.google.com/compute/docs/gpus/create-vm-with-gpus#create_vms_with_attached_gpus) als Leitfaden genutzt werden. Allerdings können nicht alle Schritte aus dieser Anleitung durchgeführt werden. Konkret das Installieren der GPU Treiber hat mit einer alternativen Methode besser funktioniert.
 
 Zunächst muss man über das Bürger-Menü in den Bereich der VM Instanzen.
-![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_instances.png)
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_instances.png)
 
 Nun ist die Virtuelle Maschine zu erstellen.
-![Google Cloud create VM Instance](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_VM_instance.png)
+![Google Cloud create VM Instance](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_create_VM_instance.png)
 
 Hier können allgemeine Einstellungen an der VM vorgenommen werden. Name etc. sind natürlich frei wählbar.
-![Google Cloud general VM Configuration](https://github.com/fieldrobot/field_robot/wiki/google_cloud_general_vm_configuration.png)
+![Google Cloud general VM Configuration](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_general_vm_configuration.png)
 
 Damit die GPU zur Verfügung steht, sind folgende Einstellungen notwendig.
-![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_machine_configuration.png)
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_machine_configuration.png)
 
 Auch muss noch das Betriebssystem ausgewählt und der Festplattenspeicher erhöht werden.
-![Google Cloud VM Boot Disk](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_boot_disk.png)
-![Google Cloud VM Boot Disk Details](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_boot_disk_details.png)
+![Google Cloud VM Boot Disk](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_boot_disk.png)
+![Google Cloud VM Boot Disk Details](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_boot_disk_details.png)
 
 Alle weiteren Einstellungen können unverändert bleiben.
 
@@ -67,16 +67,16 @@ Die VM kann jetzt über den Button unten auf der Seite erstellt werden.
 Für das Einrichten des Servers wird nichts außer dem Webbrowser benötigt, da der SSH Zugriff über den Webbrowser erfolgen kann.
 
 Zunächst muss man über das Bürger-Menü in den Bereich der VM Instanzen.
-![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_instances.png)
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_instances.png)
 
 Wählt man eine VM an, kann die VM über die drei Punkt gestartet werden. Nach dem Erstellen startet sie automatisch. Fährt man die VM später herunter, muss dies natürlich manuell gemacht werden.
-![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_instance_options.png)
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_instance_options.png)
 
 Ist die VM gestartet, kann über folgenden Button eine SSH-Verbindung im Webbrowser aufgebaut werden. Dabei ist darauf zu achten, dass der Browser das Pop-Up nicht blockiert.
-![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_start_ssh.png)
+![Google Cloud VM Instances](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_start_ssh.png)
 
 Ein SSH Browserfenster sieht ungefährt so aus.
-![Google Cloud SSH](https://github.com/fieldrobot/field_robot/wiki/google_cloud_ssh.png)
+![Google Cloud SSH](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_ssh.png)
 
 Vor allen weiteren Schritten sollten notwendige Softwareupdates durchgeführt werden.
 ```
@@ -99,14 +99,14 @@ sudo apt upgrade
 Zunächst ist mit dem Befehl `sudo apt install ubuntu-drivers-common` ein Toll für die Identifizierung des Grafiktreibers zu installieren.
 
 Mit `ubuntu-drivers devices` kann nun der Treiber identifiziert werden, welcher als `recommended`markiert ist.
-![Google Cloud Ubuntu Drivers](https://github.com/fieldrobot/field_robot/wiki/google_cloud_ubuntu_drivers.png)
+![Google Cloud Ubuntu Drivers](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_ubuntu_drivers.png)
 
 In obigem Beispiel wäre der Treiber nun mit dem Befehl `sudo apt install nvidia-driver-470` zu installieren.
 
 Ist dies geschehen, sollte der Server mit `sudo reboot` neu gestartet werden.
 
 Nach dem Neustart kann mit dem Befehl `nvidia-smi` die Installation geprüft werden. Es sollte eine Ausgabe mit Informationen zur GPU angezeigt werden. Unter Umständen auch ein Xorg Server oder Gnome als Prozess angezeigt.
-![Google Cloud Nvidia Smi](https://github.com/fieldrobot/field_robot/wiki/google_cloud_nvidia_smi.png)
+![Google Cloud Nvidia Smi](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_nvidia_smi.png)
 
 ### Installation der GUI
 
@@ -121,13 +121,13 @@ Nach erfolgreichem Abschluss der Installation ist der Server mit `sudo reboot` n
 VirtualGL ermöglicht die Nutzung der GPU für 3D-Grafikanwendungen über eine Remote Desktop Verbindung. Dieser extra Schritt ist notwendig, da sonst sämtliche 3D-Rechenschritte beim Client und nicht auf dem Server durchgeführt werden. Die Auslagerung von 3D-Rechnungen zum Client ist bei praktisch allen Remote Desktop Protokollen der Fall, weswegen diese spezielle Lösung zu wählen ist.
 
 VirtualGL kann bei Sourceforge über [diesen Link](https://sourceforge.net/projects/virtualgl/files/) gefunden werden. Wähle die neuste Verion (natürlich keine Beta etc.). In dem Ordner finden sich die Installationsdateien für verschiedene Platformen. Suche die passende für den Server. Meistens heißt sie ungefähr `virtualgl_3.0_amd64.deb` (Version 3.0).
-![Google Cloud VGL Download Area](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vgl_download_area.png)
+![Google Cloud VGL Download Area](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vgl_download_area.png)
 
 Auf der Download-Seite klicke auf `Problems Downloading?`.
-![Google Cloud VGL Problems Downloading](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vgl_problems_downloading.png)
+![Google Cloud VGL Problems Downloading](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vgl_problems_downloading.png)
 
 Kopiere nun den `direct link`.
-![Google Cloud Direct Download Link](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vgl_direct_link.png)
+![Google Cloud Direct Download Link](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vgl_direct_link.png)
 
 In dem SSH-Terimnal des Servers können wir mit `wget` nun die Installationsdatei herunterladen. Dazu `wget` gefolgt von einem Leerzeichen und einer gekürzten Version des Links ins Terminal eingeben.
 
@@ -171,28 +171,28 @@ Analog zur Installation von VirtualGL wird nun TurboVNC installiert. Dazu werden
 Damit der Cloud Desktop von dem lokalen Client erreichbar ist, müssen die für VNC benötigten Ports in der Firewall freigegeben werden. Dazu sind die folgenden Schritte zu befolgen.
 
 Über das Bürger-Menü sind in der Google Cloud Console die Firewall-Einstellungen zu öffnen.
-![Google Cloud Firewall Menue](https://github.com/fieldrobot/field_robot/wiki/google_cloud_firewall_menue.png)
+![Google Cloud Firewall Menue](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_firewall_menue.png)
 
 Dort ist eine neue Firewall-Regel zu erstellen.
-![Google Cloud Create Firewall Rule](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_firewall_rule.png)
+![Google Cloud Create Firewall Rule](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_create_firewall_rule.png)
 
 Diese ist beliebig zu benennen.
-![Google Cloud Create Firewall Rule Name](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_firewall_rule_name.png)
+![Google Cloud Create Firewall Rule Name](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/images/setup_cloud_computing/google_cloud_create_firewall_rule_name.png)
 
 Zudem sind folgende Einstellungen notwendig:
 - Als Ziele/Targest sind bestimmte Tags einzugeben. Diesen werden wir auch auf die VM anwenden, damit die Firewall-Regel für diese gilt. Es wird ein Tag mit einem belibigen Namen benötigt. Z. B. `turbovnc`, da Freigaben für diese Anwendung gespeichert werden. Dieser Tag wird später noch benötigt.
 - Es ist der Source-Filter zu definieren. Dieser beschreibt welche Rechner grundsätzlich einen Verbindungsaufbau starten können. Mit `0.0.0.0/0` wird dies für sämtliche Clients freigegeben.
 - Damit nicht unnötige Sicherheitsrisiken eingegangen werden, werden nur die benötigten Ports geöffnet. TurboVNC startet die Verbindung immer über den Port `5900 + Displaynummer`. Für die Displaynummer 3 würde sich folgender Port ergeben: `5903`. Damit nicht für jede VNC Verbindung eine Änderung vorgenommen werden muss, kann hier `5900-5905` eingegeben werden, wodurch direkt mehrere Ports freigegeben werden.
-![Google Cloud Create Firewall Rule Settings](https://github.com/fieldrobot/field_robot/wiki/google_cloud_create_firewall_rule_settings.png)
+![Google Cloud Create Firewall Rule Settings](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_create_firewall_rule_settings.png)
 
 Nachdem nun die Firewall Regel erstellt wurde, muss diese auf die Virtuelle Maschine angewendet werden. Dazu in der VM Übersicht auf den VM Namen klicken.
-![Google Cloud VM Name](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_name.png)
+![Google Cloud VM Name](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_name.png)
 
 In der Detailübersicht oben auf Edit klicken.
-![Google Cloud VM Edit Button](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_edit_button.png)
+![Google Cloud VM Edit Button](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_edit_button.png)
 
 In dem Feld unter dem Titel "Network Tags" (auf Deutsch wahrscheinlich etwas anders) muss bei der Firewall Regel vergebene Tag anagegeben werden. Das genannte Beispiel war `turbovnc`.
-![Google Cloud VM Edit Network Tag](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_edit_network_tag.png)
+![Google Cloud VM Edit Network Tag](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_edit_network_tag.png)
 
 Nachdem die Änderungen unten auf der Seite gespeichert wurden, ist die Firewall fertig konfiguriert.
 
@@ -221,32 +221,32 @@ Natürlich sollte man ebenso das Passwort des eigenen Benutzers kennen. Falls di
 Nun kann auf dem Client der VNC-Viewer gestartet werden. Unter Ubuntu mit `/opt/TurboVNC/bin/vncviewer`, auf anderen Platformen über die normale Programmauswahl.
 
 In der [VM Übersicht der Google Cloud Platform Console](https://console.cloud.google.com/compute/instances) findet sich die öffetnliche IP der Virtuellen Maschine.
-![Google Cloud VM Public IP](https://github.com/fieldrobot/field_robot/wiki/google_cloud_vm_public_ip.png)
+![Google Cloud VM Public IP](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/google_cloud_vm_public_ip.png)
 
 Diese muss nun in dem sich öffnenden Dialog gefolgt von einem Doppelpunkt und der Displaynummer eingegeben werden.
-![TurboVNC Client IP Prompt](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_ip_prompt.png)
+![TurboVNC Client IP Prompt](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/turbo_vnc_client_ip_prompt.png)
 Beispielsweise so:
-![TurboVNC Client IP Prompt Filled](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_ip_prompt_filled.png)
+![TurboVNC Client IP Prompt Filled](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/turbo_vnc_client_ip_prompt_filled.png)
 
 Im Anschluss muss das zuvor gesetzte VNC-Passwort eingegeben werden:
-![TurboVNC Client Password Prompt](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_password_prompt.png)
+![TurboVNC Client Password Prompt](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/turbo_vnc_client_password_prompt.png)
 Beispeilsweise so:
-![TurboVNC Client Password Prompt Filled](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_password_prompt_filled.png)
+![TurboVNC Client Password Prompt Filled](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/turbo_vnc_client_password_prompt_filled.png)
 
 Nun öffnet sich ein Fenster mit der erfolgreich aufgebauten VNC-Verbindung.
-![TurvboVNC Client Session](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_session.png)
+![TurvboVNC Client Session](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/turbo_vnc_client_session.png)
 
 # Nutzung der Arbeitsumgebung
 
 Die Arbeitsumgebung kann nun wie ein normaler Computer genutzt werden. Befindet sich TurboVNC im Vollbildmodus ist bis auf eine geringe Reaktionsverzögerung kein Unterschied zu einem lokalen Computer feststellbar.
 
 Allerdings gibt es bei der Nutzung eine Besonderheit. Immer wenn eine Grafikanwendung (in diesem Fall Gazebo) gestartet wird, muss vor den eigentlichen Terminalbefehl `vglrun` geschrieben werden. Dadurch wird VirtualGL gezeigt, dass die Grafikanwendung nicht beim Client gerechnet werden soll.
-![TurboVNC Client VGL Run](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_vgl_run.png)
+![TurboVNC Client VGL Run](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/turbo_vnc_client_vgl_run.png)
 
 Aus `gazebo` wird z. B. `vglrun gazebo`. Und aus `ros2 launch field_robot simulation.launch.py` wird `vglrun ros2 launch field_robot simulation.launch.py`.
 
 Ist eine Grafikanwendung mit `vglrun` gestartet kann die Nutzung der GPU mit `nvidia-smi` überprüft werden. In diesem Fall sollte Gazebo als ein Prozess auf der GPU gelistet sein.
-![TurboVNC Client VGL Run Nvidia SMI](https://github.com/fieldrobot/field_robot/wiki/turbo_vnc_client_vgl_run_nvidia_smi.png)
+![TurboVNC Client VGL Run Nvidia SMI](https://github.com/fieldrobot/field_robot/wiki/images/setup_cloud_computing/turbo_vnc_client_vgl_run_nvidia_smi.png)
 
 # Tips & Hinweise
 
