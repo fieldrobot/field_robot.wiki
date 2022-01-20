@@ -57,3 +57,4 @@ Zurvor muss entscheiden werden, welches Anwednugszenario (Simulation oder realer
 2. [allgemeine Installationen (ROS2, OpenCV, etc.)](https://github.com/fieldrobot/field_robot/wiki/Setup-Allgemeine-Installationen-(Deutsch))
 3. [Core Software Setup (eigentliche Softwarepaketinstallation)](https://github.com/fieldrobot/field_robot/wiki/Setup-Core-Software-(Deutsch))
 
+Für alle am Projekt Mitwirkende findet sich [hier](https://github.com/fieldrobot/field_robot/wiki/Nutzung-des-Repositories-(Deutsch)) noch ein Guide für die korrekte Nutzung dieses GitHub Repositories.
