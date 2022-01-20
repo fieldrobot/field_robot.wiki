@@ -23,7 +23,7 @@ Meist ist dies mit dem Terminal-Befehl `nviadia-smi`zu überprüfen. Dort sollte
 
 Als erstaz für einen lokalen Computer ist Cloud Computing eine gute Alternative. Es kann aktuelle Computer-Hardware (CPU und GPU) genutzt werden und einfach an einen geänderten Bedarf angepasst werden. Wird die Virtuelle Maschine richtig genutzt, sind die Kosten zudem deutlich geringer als bei der Anschaffung eines Simulations-Computers.
 
-Eine Anleitung zum Setup des Cloud Computings findest du [hier](https://github.com/fieldrobot/field_robot/wiki/Setup-Cloud-Computing-(Deutsch)).
+Eine Anleitung zum Setup des Cloud Computings findest du [hier](https://github.com/fieldrobot/field_robot/wiki/setup/Setup-Cloud-Computing-(Deutsch)).
 
 # reale Anwendung
 

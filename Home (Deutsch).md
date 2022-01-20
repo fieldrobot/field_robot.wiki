@@ -53,7 +53,7 @@ Wird noch ergänzt.
 Beim Setup sind die unten aufgeführten Schritte zu befolgen.
 Zurvor muss entscheiden werden, welches Anwednugszenario (Simulation oder realer Roboter) eingerichtet werden soll.
 
-1. [Auswahl und Setup der Arbeitsumgebung](https://github.com/fieldrobot/field_robot/wiki/Setup-Arbeitsumgebung-(Deutsch))
-2. [allgemeine Installationen (ROS2, OpenCV, etc.)](https://github.com/fieldrobot/field_robot/wiki/Setup-Allgemeine-Installationen-(Deutsch))
-3. [Core Software Setup (eigentliche Softwarepaketinstallation)](https://github.com/fieldrobot/field_robot/wiki/Setup-Core-Software-(Deutsch))
+1. [Auswahl und Setup der Arbeitsumgebung](https://github.com/fieldrobot/field_robot/wiki/setup/Setup-Arbeitsumgebung-(Deutsch))
+2. [allgemeine Installationen (ROS2, OpenCV, etc.)](https://github.com/fieldrobot/field_robot/wiki/setup/Setup-Allgemeine-Installationen-(Deutsch))
+3. [Core Software Setup (eigentliche Softwarepaketinstallation)](https://github.com/fieldrobot/field_robot/wiki/setup/Setup-Core-Software-(Deutsch))
 
