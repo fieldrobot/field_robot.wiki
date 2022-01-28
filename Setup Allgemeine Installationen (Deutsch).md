@@ -32,7 +32,7 @@ Nun ist zwischen den Szenarien Simulation und reale Anwendung zu unterscheiden. 
 
 Mit `sudo apt install ros-foxy-desktop` kann ROS2 mit essenziellen Grafikanwendungen installiert werden.
 
-Zudem ist für die Simulation Gazebo zu installieren. Dies geschieht mit folgendem Befehl: `sudo apt install ros-foxy-gazebo-ros`.
+Zudem ist für die Simulation Gazebo zu installieren. Dies geschieht mit den folgenden Befehlen: `sudo apt install ros-foxy-gazebo-ros` und `sudo apt install ros-foxy-gazebo-ros-pkgs`.
 
 Im Home-Verzeichnis ist die Datei .bashrc mit dem Befehl `nano .bashrc`zu öffnen. Ganz unten in dieser Datei ist der foglgende Textblock einzufügen. Im Anschluss ist die Datei zu speichern.
 ```
