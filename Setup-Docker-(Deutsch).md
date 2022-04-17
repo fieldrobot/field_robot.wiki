@@ -1,3 +1,5 @@
+> The content of this page relies on Pull request #37. Until that is merged, refer to [this](https://github.com/fieldrobot/docker) Repo.
+
 # Docker Setup
 Da ROS nur schwerlich auf Windows läuft, gibt es ein Dockerimage. Damit kann eine Art abgespeckte Virtuelle Maschiene erschaffen werden, was allerdigns für die ROS entwicklung vollkommen ausreichend ist.
 
